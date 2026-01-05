@@ -9,7 +9,7 @@ import Link from 'next/link';
 function FloatingShape({ delay = 0, size = 256 }: { delay?: number; size?: number }) {
   return (
     <motion.div
-      className="absolute bg-gradient-to-br from-purple-400/20 via-pink-400/20 to-purple-400/20 rounded-full blur-3xl"
+      className="absolute bg-gradient-to-br from-brand-blue-500/20 via-brand-green-500/14 to-brand-blue-500/20 rounded-full blur-3xl"
       style={{ width: size, height: size }}
       animate={{
         borderRadius: ['50%', '40% 60% 40% 60%', '50%'],
@@ -47,7 +47,7 @@ function InteractiveStatCard({
     damping: 20,
   });
 
-  const glow = useMotionTemplate`radial-gradient(220px circle at ${x}px ${y}px, rgba(168, 85, 247, 0.18), transparent 60%)`;
+  const glow = useMotionTemplate`radial-gradient(220px circle at ${x}px ${y}px, rgba(72, 91, 255, 0.18), transparent 60%)`;
 
   return (
     <motion.div
@@ -75,7 +75,7 @@ function InteractiveStatCard({
       <motion.div className="absolute inset-0" style={{ backgroundImage: glow }} />
       <div className="absolute inset-0 opacity-[0.06] bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] bg-[size:32px_32px]" />
       <div className="relative">
-        <div className="text-3xl sm:text-4xl lg:text-5xl font-black bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">
+        <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-gradient mb-2">
           {value}
         </div>
         <div className="text-xs sm:text-sm font-bold text-gray-600 uppercase tracking-wider">{label}</div>
@@ -88,7 +88,7 @@ function InteractiveStatCard({
 const content = {
   hero: {
     badge: 'Enterprise Infrastructure',
-    headline: ['READY-TO-LAUNCH', 'B2B TURNKEY', 'SWEEPSTAKES', 'CASINO', 'SOFTWARE'],
+    headline: ['ready-to-launch', 'b2b turnkey', 'sweepstakes', 'software'],
     description: 'Launch your compliant, revenue-ready social sweepstakes casino in as little as 4-6 weeks. Complete platform, payments, compliance, and ongoing support included.',
     cta1: 'SCHEDULE DEMO',
     cta2: 'VIEW DOCS'
@@ -210,7 +210,7 @@ export default function Concept09() {
   const heroCursorY = useMotionValue(-999);
   const heroCursorXSpring = useSpring(heroCursorX, { stiffness: 140, damping: 22 });
   const heroCursorYSpring = useSpring(heroCursorY, { stiffness: 140, damping: 22 });
-  const heroSpotlight = useMotionTemplate`radial-gradient(520px circle at ${heroCursorXSpring}px ${heroCursorYSpring}px, rgba(168, 85, 247, 0.22), transparent 60%)`;
+  const heroSpotlight = useMotionTemplate`radial-gradient(520px circle at ${heroCursorXSpring}px ${heroCursorYSpring}px, rgba(72, 91, 255, 0.20), transparent 60%)`;
 
   const statsCursorX = useMotionValue(-999);
   const statsCursorY = useMotionValue(-999);
@@ -253,7 +253,7 @@ export default function Concept09() {
           className="transition-all duration-300 group w-fit max-w-[calc(100vw-2rem)]"
         >
           {/* Glass effect container - always visible, centered */}
-          <div className="relative backdrop-blur-xl bg-white/20 border border-white/30 shadow-lg rounded-2xl px-4 sm:px-6 md:px-8 lg:px-10 py-3 sm:py-4 w-fit max-w-full">
+          <div className="relative backdrop-blur-xl bg-white/20 border border-white/30 shadow-lg rounded-2xl px-4 sm:px-6 md:px-8 lg:px-10 py-1 sm:py-0 w-fit max-w-full">
           <div className="grid grid-cols-2 md:grid-cols-[auto_auto_auto] items-center h-14 sm:h-16 relative w-full gap-2 sm:gap-4 md:gap-10">
             {/* Logo - GAMMA SWEEP */}
             <Link href="/" className="flex items-center gap-1 sm:gap-2 z-10 relative flex-shrink-0 justify-self-start">
@@ -314,7 +314,7 @@ export default function Concept09() {
           <motion.div className="absolute inset-0" style={{ backgroundImage: heroSpotlight }} />
 
           <motion.div
-            className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-purple-500/30 via-pink-500/30 to-purple-500/30 rounded-full blur-3xl"
+            className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-brand-blue-500/22 via-brand-green-500/18 to-brand-blue-500/22 rounded-full blur-3xl"
             animate={{
               x: [0, 50, 0],
               y: [0, -50, 0],
@@ -323,7 +323,7 @@ export default function Concept09() {
             transition={{ duration: 20, repeat: Infinity }}
           />
           <motion.div
-            className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-pink-500/20 via-purple-500/20 to-pink-500/20 rounded-full blur-3xl"
+            className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-brand-green-500/16 via-brand-blue-500/16 to-brand-green-500/16 rounded-full blur-3xl"
             animate={{
               x: [0, -30, 0],
               y: [0, 30, 0],
@@ -337,7 +337,7 @@ export default function Concept09() {
         </div>
 
         {/* Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-20 sm:py-24 lg:py-32">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-20 sm:py-24 lg:py-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -348,17 +348,17 @@ export default function Concept09() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3, duration: 0.8 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/90 text-xs font-black text-gray-900 uppercase tracking-widest mb-6"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/90 text-xs font-black text-brand-dark uppercase tracking-widest mb-6"
             >
               <motion.span
-                className="w-2 h-2 bg-green-500 rounded-full"
+                className="w-2 h-2 bg-brand-green-500 rounded-full"
                 animate={{ scale: [1, 1.3, 1], opacity: [1, 0.8, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
               />
               {content.hero.badge}
             </motion.span>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-gray-900 mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black heading-display text-brand-dark mb-6 leading-tight">
               {content.hero.headline.map((line, i) => (
                 <motion.span
                   key={i}
@@ -376,7 +376,7 @@ export default function Concept09() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.9 }}
-              className="text-lg sm:text-xl text-gray-700 mb-8 max-w-2xl mx-auto leading-relaxed"
+              className="text-lg sm:text-xl text-brand-dark/70 mb-8 max-w-2xl mx-auto leading-relaxed"
             >
               {content.hero.description}
             </motion.p>
@@ -390,14 +390,14 @@ export default function Concept09() {
               <motion.button
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 bg-black text-white rounded-lg font-semibold text-lg hover:bg-gray-800 transition-all duration-200"
+                className="px-8 py-4 bg-gradient-to-r from-brand-blue-500 to-brand-green-500 text-white rounded-lg font-bold text-lg transition-all duration-200 hover:shadow-2xl"
               >
                 {content.hero.cta1}
               </motion.button>
               <motion.button
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 bg-white text-black rounded-lg font-semibold text-lg border-2 border-gray-200 hover:border-gray-300 transition-all duration-200"
+                className="px-8 py-4 bg-white text-brand-dark rounded-lg font-bold text-lg border-2 border-brand-blue-200 hover:border-brand-blue-300 transition-all duration-200"
               >
                 {content.hero.cta2}
               </motion.button>
@@ -420,7 +420,7 @@ export default function Concept09() {
                 whileHover={{ scale: 1.02, y: -2 }}
                 className="bg-white rounded-2xl px-6 sm:px-8 py-4 sm:py-5 shadow-lg border border-gray-200 flex items-center gap-3 sm:gap-4"
               >
-                <div className="text-2xl sm:text-3xl text-green-500">{badge.icon}</div>
+                <div className="text-2xl sm:text-3xl text-brand-green-500">{badge.icon}</div>
                 <span className="text-sm sm:text-base font-semibold text-gray-900 whitespace-nowrap">{badge.text}</span>
               </motion.div>
             ))}
@@ -436,7 +436,7 @@ export default function Concept09() {
                 whileHover={{ scale: 1.02, y: -2 }}
                 className="bg-white rounded-2xl px-6 sm:px-8 py-4 sm:py-5 shadow-lg border border-gray-200 flex items-center gap-3 sm:gap-4"
               >
-                <div className="text-2xl sm:text-3xl text-green-500">{badge.icon}</div>
+                <div className="text-2xl sm:text-3xl text-brand-green-500">{badge.icon}</div>
                 <span className="text-sm sm:text-base font-semibold text-gray-900 whitespace-nowrap">{badge.text}</span>
               </motion.div>
             ))}
@@ -472,12 +472,12 @@ export default function Concept09() {
 
           {/* Ambient shapes */}
           <motion.div
-            className="pointer-events-none absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full blur-3xl bg-gradient-to-br from-purple-500/10 via-pink-500/10 to-purple-500/10"
+            className="pointer-events-none absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full blur-3xl bg-gradient-to-br from-brand-blue-500/10 via-brand-green-500/10 to-brand-blue-500/10"
             animate={{ scale: [1, 1.05, 1], rotate: [0, 8, 0] }}
             transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
           />
           <motion.div
-            className="pointer-events-none absolute -bottom-28 -left-28 w-[480px] h-[480px] rounded-full blur-3xl bg-gradient-to-br from-sky-500/10 via-purple-500/10 to-pink-500/10"
+            className="pointer-events-none absolute -bottom-28 -left-28 w-[480px] h-[480px] rounded-full blur-3xl bg-gradient-to-br from-brand-green-500/10 via-brand-blue-500/10 to-brand-green-500/10"
             animate={{ scale: [1, 1.08, 1], rotate: [0, -8, 0] }}
             transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
           />
@@ -492,7 +492,7 @@ export default function Concept09() {
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 mb-4">
               LEADING{' '}
               <motion.span
-                className="bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 bg-clip-text text-transparent inline-block"
+                className="text-gradient inline-block"
                 animate={{ backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}
                 transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
                 style={{ backgroundSize: '200% 200%' }}
@@ -544,7 +544,7 @@ export default function Concept09() {
       <section className="py-16 sm:py-20 lg:py-24 bg-[#f3f4f6] relative overflow-hidden">
         {/* subtle background wash like the reference */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-40 -right-40 w-[520px] h-[520px] bg-pink-500/10 rounded-full blur-3xl" />
+          <div className="absolute -top-40 -right-40 w-[520px] h-[520px] bg-brand-blue-500/10 rounded-full blur-3xl" />
           <div className="absolute -bottom-48 -left-48 w-[560px] h-[560px] bg-sky-500/10 rounded-full blur-3xl" />
         </div>
 
@@ -558,7 +558,7 @@ export default function Concept09() {
           >
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 leading-tight">
               UNLOCK{' '}
-              <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              <span className="text-gradient">
                 EXTRAORDINARY
               </span>
             </h2>
@@ -609,7 +609,7 @@ export default function Concept09() {
                     className={[
                       'relative h-full min-h-[320px] overflow-hidden rounded-3xl p-8 shadow-sm border will-change-transform',
                       isDark ? 'bg-[#101114] text-white border-white/10' : 'text-gray-900',
-                      tileIdx === 0 ? 'bg-gradient-to-br from-sky-400/70 via-indigo-400/50 to-pink-400/60' : '',
+                      tileIdx === 0 ? 'bg-gradient-to-br from-brand-blue-500/70 via-brand-blue-700/40 to-brand-green-500/55' : '',
                       tileIdx === 3 ? 'bg-gradient-to-br from-indigo-400/50 via-sky-300/55 to-fuchsia-400/50' : '',
                       isDimmed ? 'opacity-55' : 'opacity-100',
                     ].join(' ')}
@@ -629,7 +629,7 @@ export default function Concept09() {
                     {/* decorations */}
                     {!isDark && tileIdx === 0 && (
                       <>
-                        <div className="absolute -right-14 -top-16 w-[260px] h-[260px] rounded-full bg-gradient-to-br from-pink-300/70 to-orange-200/30 blur-[1px]" />
+                        <div className="absolute -right-14 -top-16 w-[260px] h-[260px] rounded-full bg-gradient-to-br from-brand-green-300/70 to-brand-blue-100/30 blur-[1px]" />
                         <div className="absolute -right-24 top-20 w-[320px] h-[320px] rounded-full bg-gradient-to-br from-sky-300/70 to-indigo-300/20 blur-[1px]" />
                         <div className="absolute inset-0 bg-white/10" />
                       </>
@@ -642,7 +642,7 @@ export default function Concept09() {
                     )}
                     {!isDark && tileIdx === 3 && (
                       <>
-                        <div className="absolute -left-16 -bottom-20 w-[360px] h-[360px] rounded-full bg-gradient-to-br from-pink-300/60 to-purple-200/20 blur-[1px]" />
+                        <div className="absolute -left-16 -bottom-20 w-[360px] h-[360px] rounded-full bg-gradient-to-br from-brand-blue-300/50 to-brand-green-100/20 blur-[1px]" />
                         <div className="absolute right-6 top-8 w-[220px] h-[140px] rounded-2xl bg-white/70 backdrop-blur-md shadow-lg" />
                         <div className="absolute inset-0 bg-white/10" />
                       </>
@@ -690,7 +690,7 @@ export default function Concept09() {
               transition={{ duration: 0.8 }}
             >
               <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 mb-6">
-                WHY <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">GAMMASWEEP?</span>
+                WHY <span className="text-gradient">GAMMASWEEP?</span>
               </h2>
               <p className="text-lg sm:text-xl text-gray-700 mb-8 leading-relaxed">
                 Sweepstudio offers everything you need to run a successful business, while ensuring authentic casino-like experiences for your users. Here are some unique benefits you enjoy when you opt for GammaSweep:
@@ -705,7 +705,7 @@ export default function Concept09() {
                     transition={{ duration: 0.5, delay: i * 0.1 }}
                     className="flex items-start gap-4"
                   >
-                    <div className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white font-black flex-shrink-0 mt-1">
+                    <div className="w-8 h-8 rounded-full bg-brand-green-500 flex items-center justify-center text-white font-black flex-shrink-0 mt-1">
                       ✓
                     </div>
                     <span className="text-base sm:text-lg text-gray-700 font-medium pt-1">{benefit}</span>
@@ -715,7 +715,7 @@ export default function Concept09() {
               <motion.button
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 bg-black text-white rounded-lg font-semibold text-lg hover:bg-gray-800 transition-all duration-200"
+                className="px-8 py-4 bg-gradient-to-r from-brand-blue-500 to-brand-green-500 text-white rounded-lg font-bold text-lg transition-all duration-200 hover:shadow-2xl"
               >
                 Start Your Project Today
               </motion.button>
@@ -757,7 +757,7 @@ export default function Concept09() {
             className="text-center mb-12"
           >
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 mb-4">
-              PLATFORM <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">FEATURES</span>
+              PLATFORM <span className="text-gradient">FEATURES</span>
             </h2>
             <p className="text-lg text-gray-700 max-w-2xl mx-auto">
               Everything you need to build, launch, and scale your sweepstakes platform
@@ -867,7 +867,7 @@ export default function Concept09() {
 
                     {/* “preview” area (image-like block) */}
                     <div className="mt-6 relative h-28 rounded-2xl bg-white/70 border border-gray-200 overflow-hidden">
-                      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-purple-500/10 to-pink-500/20" />
+                      <div className="absolute inset-0 bg-gradient-to-br from-brand-blue-500/18 via-brand-green-500/10 to-brand-blue-700/14" />
                       <div className="absolute -left-10 -bottom-12 w-48 h-48 rounded-full bg-gradient-to-br from-blue-400/30 to-indigo-400/10 blur-[1px]" />
                       <div className="absolute right-6 top-5 w-20 h-12 rounded-xl bg-white shadow-sm border border-gray-200/80" />
                       <div className="absolute right-10 bottom-5 w-24 h-2 rounded-full bg-gray-200" />
@@ -892,7 +892,7 @@ export default function Concept09() {
             className="text-center mb-12"
           >
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 mb-4">
-              PLATFORM <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">CAPABILITIES</span>
+              PLATFORM <span className="text-gradient">CAPABILITIES</span>
             </h2>
             <p className="text-lg text-gray-700 max-w-2xl mx-auto">
               Everything you need to build, launch, and scale your sweepstakes platform.
@@ -910,7 +910,7 @@ export default function Concept09() {
                 whileHover={{ y: -5, scale: 1.02 }}
                 className="bg-white rounded-2xl p-6 lg:p-8 border border-gray-200 shadow-sm hover:shadow-lg transition-all"
               >
-                <div className="text-4xl sm:text-5xl font-black bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
+                <div className="text-4xl sm:text-5xl font-black text-gradient mb-4">
                   {cap.value}
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-3">{cap.metric}</h3>
@@ -932,7 +932,7 @@ export default function Concept09() {
             className="text-center mb-12"
           >
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 mb-4">
-              Our <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Partners</span>
+              Our <span className="text-gradient">Partners</span>
             </h2>
             <p className="text-lg text-gray-700">Trusted by leading operators worldwide</p>
           </motion.div>
@@ -989,7 +989,7 @@ export default function Concept09() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-purple-500/10 via-pink-500/10 to-purple-500/10 relative overflow-hidden">
+      <section className="py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-brand-blue-500/10 via-brand-green-500/10 to-brand-blue-500/10 relative overflow-hidden">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <FloatingShape delay={0} size={400} />
           <FloatingShape delay={5} size={320} />
@@ -1002,7 +1002,7 @@ export default function Concept09() {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 mb-6">
-              Ready to Launch Your <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Social Casino?</span>
+              Ready to Launch Your <span className="text-gradient">Social Casino?</span>
             </h2>
             <p className="text-lg text-gray-700 mb-8 max-w-2xl mx-auto">
               Join the 50+ operators who chose GammaSweep for their social casino platform. Get started with a free consultation and see how we can accelerate your launch.
@@ -1010,7 +1010,7 @@ export default function Concept09() {
             <motion.button
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 bg-black text-white rounded-lg font-semibold text-lg hover:bg-gray-800 transition-all duration-200"
+              className="px-8 py-4 bg-gradient-to-r from-brand-blue-500 to-brand-green-500 text-white rounded-lg font-bold text-lg transition-all duration-200 hover:shadow-2xl"
             >
               Schedule Free Consultation
             </motion.button>
@@ -1019,7 +1019,7 @@ export default function Concept09() {
       </section>
 
       {/* Final CTA Section */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-gray-900 text-white relative overflow-hidden">
+      <section className="py-16 sm:py-20 lg:py-24 bg-brand-dark text-white relative overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -1036,7 +1036,7 @@ export default function Concept09() {
             <motion.button
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 bg-white text-gray-900 rounded-lg font-semibold text-lg hover:bg-gray-100 transition-all duration-200"
+              className="px-8 py-4 bg-white text-brand-dark rounded-lg font-bold text-lg hover:bg-brand-light transition-all duration-200"
             >
               SCHEDULE DEMO
             </motion.button>

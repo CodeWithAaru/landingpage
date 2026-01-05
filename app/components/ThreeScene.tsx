@@ -76,7 +76,7 @@ export function ThreeChart({ data }: { data: { value: number; label: string }[] 
       {data.map((item, i) => {
         const height = (item.value / maxValue) * 3;
         const x = (i - data.length / 2) * 1.5;
-        const color = i % 2 === 0 ? '#2563eb' : '#16a34a';
+        const color = i % 2 === 0 ? '#485BFF' : '#15F5BA';
         
         return (
           <group key={i}>
@@ -108,7 +108,7 @@ export function ThreeScene({ children }: { children?: React.ReactNode }) {
       <PerspectiveCamera makeDefault position={[0, 0, 8]} fov={50} />
       <ambientLight intensity={0.5} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-      <pointLight position={[-10, -10, -10]} intensity={0.5} color="#16a34a" />
+      <pointLight position={[-10, -10, -10]} intensity={0.5} color="#15F5BA" />
       <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.5} />
       {children}
     </Canvas>
@@ -141,7 +141,7 @@ export function ParticleField({ count = 100 }: { count?: number }) {
           itemSize={3}
         />
       </bufferGeometry>
-      <pointsMaterial size={0.1} color="#2563eb" transparent opacity={0.6} />
+      <pointsMaterial size={0.1} color="#485BFF" transparent opacity={0.55} />
     </points>
   );
 }
@@ -150,9 +150,9 @@ export function ParticleField({ count = 100 }: { count?: number }) {
 export function Hero3DBackground() {
   return (
     <ThreeScene>
-      <AnimatedShape position={[-3, 0, 0]} color="#2563eb" />
-      <AnimatedShape position={[3, 0, 0]} color="#16a34a" />
-      <AnimatedShape position={[0, 2, -2]} color="#2563eb" />
+      <AnimatedShape position={[-3, 0, 0]} color="#485BFF" />
+      <AnimatedShape position={[3, 0, 0]} color="#15F5BA" />
+      <AnimatedShape position={[0, 2, -2]} color="#485BFF" />
       <ParticleField count={150} />
     </ThreeScene>
   );

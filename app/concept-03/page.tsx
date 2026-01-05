@@ -262,7 +262,7 @@ export default function Concept03() {
   const pointerXPct = useTransform(pointerXSmooth, (v) => v * 100);
   const pointerYPct = useTransform(pointerYSmooth, (v) => v * 100);
 
-  const heroSpotlight = useMotionTemplate`radial-gradient(900px circle at ${pointerXPct}% ${pointerYPct}%, rgba(37, 99, 235, 0.18), transparent 55%), radial-gradient(700px circle at ${pointerYPct}% ${pointerXPct}%, rgba(22, 163, 74, 0.14), transparent 60%)`;
+  const heroSpotlight = useMotionTemplate`radial-gradient(900px circle at ${pointerXPct}% ${pointerYPct}%, rgba(72, 91, 255, 0.18), transparent 55%), radial-gradient(700px circle at ${pointerYPct}% ${pointerXPct}%, rgba(21, 245, 186, 0.12), transparent 60%)`;
   const heroFilmPosition = useMotionTemplate`${pointerXPct}% ${pointerYPct}%`;
   const parallaxX1 = useTransform(pointerXSmooth, [0, 1], [-40, 40]);
   const parallaxY1 = useTransform(pointerYSmooth, [0, 1], [-30, 30]);
@@ -328,7 +328,7 @@ export default function Concept03() {
           className="absolute inset-0 pointer-events-none opacity-0 md:opacity-100 mix-blend-overlay"
           style={{
             backgroundImage:
-              'linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 18%, rgba(37,99,235,0.10) 50%, rgba(22,163,74,0.10) 82%, rgba(255,255,255,0) 100%)',
+              'linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 18%, rgba(72,91,255,0.10) 50%, rgba(21,245,186,0.10) 82%, rgba(255,255,255,0) 100%)',
             backgroundSize: '220% 220%',
             backgroundPosition: heroFilmPosition,
           }}
@@ -394,9 +394,9 @@ export default function Concept03() {
               ? undefined
               : {
                   background: [
-                    'radial-gradient(circle at 20% 30%, rgba(37, 99, 235, 0.10), transparent 55%)',
-                    'radial-gradient(circle at 80% 70%, rgba(22, 163, 74, 0.10), transparent 55%)',
-                    'radial-gradient(circle at 20% 30%, rgba(37, 99, 235, 0.10), transparent 55%)',
+                    'radial-gradient(circle at 20% 30%, rgba(72, 91, 255, 0.10), transparent 55%)',
+                    'radial-gradient(circle at 80% 70%, rgba(21, 245, 186, 0.08), transparent 55%)',
+                    'radial-gradient(circle at 20% 30%, rgba(72, 91, 255, 0.10), transparent 55%)',
                   ],
                 }
           }
@@ -407,7 +407,7 @@ export default function Concept03() {
         <div className="absolute inset-0 opacity-[0.035] bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] bg-[size:64px_64px]" />
 
         {/* Content */}
-        <div className="relative z-10 max-w-[95vw] sm:max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-20 sm:py-24 lg:py-32 overflow-x-hidden">
+        <div className="relative z-10 max-w-[95vw] sm:max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-20 lg:pb-24 overflow-x-hidden">
           <motion.div
             initial={{ opacity: 1 }}
             animate={{ opacity: 1 }}
@@ -434,13 +434,13 @@ export default function Concept03() {
               </motion.span>
             </motion.div>
 
-            <h1 className="font-black heading-display leading-[0.88] tracking-[-0.03em] mb-6 sm:mb-10 lg:mb-12 w-full px-2 sm:px-0">
+            <h1 className="font-black heading-display leading-[0.88] tracking-[-0.03em] mb-5 sm:mb-8 lg:mb-10 w-full px-0">
               {[
-                { text: 'READY‑TO‑LAUNCH', className: 'text-gradient' },
-                { text: 'B2B TURNKEY', className: 'text-gray-900' },
-                { text: 'SWEEPSTAKES', className: 'text-gradient' },
-                { text: 'CASINO', className: 'text-brand-blue-600' },
-                { text: 'SOFTWARE', className: 'text-gray-900' },
+                { text: 'Ready‑to‑Launch', className: 'text-gradient' },
+                { text: 'B2B Turnkey', className: 'text-gray-900' },
+                { text: 'Sweepstakes', className: 'text-gradient' },
+                { text: 'Casino', className: 'text-brand-blue-600' },
+                { text: 'Software', className: 'text-gray-900' },
               ].map((line, idx) => (
                 <motion.span
                   key={line.text}
@@ -508,7 +508,8 @@ export default function Concept03() {
                 transition={{ duration: 0.4, delay: 1 }}
                 whileHover={{ scale: 1.05, y: -2, boxShadow: '0 10px 25px rgba(0,0,0,0.2)' }}
                 whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center justify-center px-6 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 bg-gray-900 text-white rounded-xl font-black text-sm sm:text-base hover:bg-gray-800 transition-all duration-200 relative overflow-hidden group w-full sm:w-auto shadow-lg"
+                role="button"
+                className="inline-flex items-center justify-center px-6 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 bg-gradient-to-r from-brand-blue-500 to-brand-green-500 text-white rounded-xl font-black text-sm sm:text-base transition-all duration-200 relative overflow-hidden group w-full sm:w-auto shadow-lg hover:shadow-2xl"
               >
                 <motion.span
                   className="absolute inset-0 bg-gradient-to-r from-brand-blue-600 to-brand-green-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
@@ -534,7 +535,8 @@ export default function Concept03() {
                 transition={{ duration: 0.4, delay: 1.1 }}
                 whileHover={{ scale: 1.05, y: -2, boxShadow: '0 10px 25px rgba(0,0,0,0.1)' }}
                 whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center justify-center px-6 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 bg-white text-gray-900 rounded-xl font-black text-sm sm:text-base hover:bg-gray-50 border border-gray-200 hover:border-gray-300 transition-all duration-200 w-full sm:w-auto gradient-border shadow-sm"
+                role="button"
+                className="inline-flex items-center justify-center px-6 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 bg-white text-brand-dark rounded-xl font-black text-sm sm:text-base hover:bg-brand-light border border-brand-blue-200 hover:border-brand-blue-300 transition-all duration-200 w-full sm:w-auto gradient-border shadow-sm"
               >
                 VIEW DOCS
               </motion.a>
@@ -607,9 +609,9 @@ export default function Concept03() {
               ? undefined
               : {
                   background: [
-                    'radial-gradient(circle at 20% 25%, rgba(37, 99, 235, 0.08), transparent 55%)',
-                    'radial-gradient(circle at 80% 70%, rgba(22, 163, 74, 0.08), transparent 55%)',
-                    'radial-gradient(circle at 20% 25%, rgba(37, 99, 235, 0.08), transparent 55%)',
+                    'radial-gradient(circle at 20% 25%, rgba(72, 91, 255, 0.08), transparent 55%)',
+                    'radial-gradient(circle at 80% 70%, rgba(21, 245, 186, 0.06), transparent 55%)',
+                    'radial-gradient(circle at 20% 25%, rgba(72, 91, 255, 0.08), transparent 55%)',
                   ],
                 }
           }
@@ -833,7 +835,7 @@ POST /v1/sweeps/entries
                 <div className="mt-8 flex flex-col sm:flex-row justify-center lg:justify-start gap-3 sm:gap-4">
                   <motion.a
                     href="#docs"
-                    whileHover={{ y: -2, scale: 1.03, boxShadow: '0 20px 45px rgba(37, 99, 235, 0.28)' }}
+                    whileHover={{ y: -2, scale: 1.03, boxShadow: '0 20px 45px rgba(72, 91, 255, 0.26)' }}
                     whileTap={{ scale: 0.98 }}
                     className="inline-flex items-center justify-center gap-2 px-7 sm:px-9 py-3.5 sm:py-4 bg-gradient-to-r from-brand-blue-600 to-brand-green-600 text-white rounded-xl font-black text-sm sm:text-base hover:shadow-2xl transition-all duration-300 relative overflow-hidden group"
                   >
@@ -957,7 +959,7 @@ POST /v1/sweeps/entries
               <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col justify-center gap-3">
                 <motion.a
                   href="#docs"
-                  whileHover={{ y: -2, scale: 1.02, boxShadow: '0 25px 55px rgba(37, 99, 235, 0.25)' }}
+                  whileHover={{ y: -2, scale: 1.02, boxShadow: '0 25px 55px rgba(72, 91, 255, 0.22)' }}
                   whileTap={{ scale: 0.98 }}
                   className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-4 bg-white text-gray-950 rounded-xl font-black text-sm sm:text-base hover:bg-gray-100 transition-all duration-300 relative overflow-hidden group gradient-border shadow-lg"
                 >
@@ -992,7 +994,8 @@ POST /v1/sweeps/entries
       {/* Back to top */}
       <motion.a
         href="#top"
-        className="fixed bottom-6 right-6 z-[70] hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-gray-900 text-white text-xs font-black shadow-xl hover:bg-gray-800 transition-colors"
+        role="button"
+        className="fixed bottom-6 right-6 z-[70] hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-brand-dark text-white text-xs font-black shadow-xl hover:bg-brand-blue-700 transition-colors"
         style={{ opacity: toTopOpacity, y: toTopY }}
         whileHover={{ y: -2, scale: 1.03 }}
         whileTap={{ scale: 0.98 }}

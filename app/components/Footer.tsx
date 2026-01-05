@@ -32,9 +32,9 @@ export default function Footer() {
         className="absolute inset-0 opacity-5"
         animate={{
           background: [
-            'radial-gradient(circle at 20% 30%, rgba(37, 99, 235, 0.3), transparent 50%)',
-            'radial-gradient(circle at 80% 70%, rgba(22, 163, 74, 0.3), transparent 50%)',
-            'radial-gradient(circle at 20% 30%, rgba(37, 99, 235, 0.3), transparent 50%)',
+            'radial-gradient(circle at 20% 30%, rgba(72, 91, 255, 0.32), transparent 52%)',
+            'radial-gradient(circle at 80% 70%, rgba(21, 245, 186, 0.22), transparent 52%)',
+            'radial-gradient(circle at 20% 30%, rgba(72, 91, 255, 0.32), transparent 52%)',
           ],
         }}
         transition={{ duration: 10, repeat: Infinity }}

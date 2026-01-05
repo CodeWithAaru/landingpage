@@ -31,7 +31,7 @@ function NavItem({ href, label }: { href: string; label: string }) {
         style={
           isHovered
             ? {
-                backgroundImage: 'linear-gradient(90deg, #2563eb, #16a34a, #2563eb)',
+                backgroundImage: 'linear-gradient(90deg, #485BFF, #15F5BA, #485BFF)',
                 backgroundSize: '200% 100%',
                 backgroundClip: 'text',
                 WebkitBackgroundClip: 'text',
@@ -128,9 +128,9 @@ export default function Navigation() {
         className="absolute inset-0 opacity-0 pointer-events-none"
         animate={{
           background: [
-            'linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.1), transparent)',
-            'linear-gradient(90deg, transparent, rgba(22, 163, 74, 0.1), transparent)',
-            'linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.1), transparent)',
+            'linear-gradient(90deg, transparent, rgba(72, 91, 255, 0.10), transparent)',
+            'linear-gradient(90deg, transparent, rgba(21, 245, 186, 0.10), transparent)',
+            'linear-gradient(90deg, transparent, rgba(72, 91, 255, 0.10), transparent)',
           ],
         }}
         transition={{ duration: 4, repeat: Infinity }}

@@ -12,35 +12,39 @@ const config: Config = {
         background: "var(--background)",
         foreground: "var(--foreground)",
         brand: {
+          // Gamma brand book
+          dark: "#15182F",
+          light: "#F0F3FF",
           blue: {
-            50: "#eff6ff",
-            100: "#dbeafe",
-            200: "#bfdbfe",
-            300: "#93c5fd",
-            400: "#60a5fa",
-            500: "#3b82f6",
-            600: "#2563eb",
-            700: "#1d4ed8",
-            800: "#1e40af",
-            900: "#1e3a8a",
+            50: "#F0F3FF",  // Gamma Light
+            100: "#E2E7FF",
+            200: "#CCD4FF",
+            300: "#AEB9FF",
+            400: "#7F8DFF",
+            500: "#485BFF", // Gamma Blue (main)
+            600: "#3D4DE0",
+            700: "#2E29A6", // Gamma Dark Blue (secondary)
+            800: "#221F78",
+            900: "#171651",
           },
           green: {
-            50: "#f0fdf4",
-            100: "#dcfce7",
-            200: "#bbf7d0",
-            300: "#86efac",
-            400: "#4ade80",
-            500: "#22c55e",
-            600: "#16a34a",
-            700: "#15803d",
-            800: "#166534",
-            900: "#14532d",
+            50: "#E9FFF8",
+            100: "#D2FFF1",
+            200: "#B7FFE9",
+            300: "#96E9C6", // Gamma Dust Aquamarine
+            400: "#63F1D0",
+            500: "#15F5BA", // Gamma Aquamarine
+            600: "#00D8A5",
+            700: "#00B98D",
+            800: "#008A68",
+            900: "#00644B",
           },
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "system-ui", "sans-serif"],
+        subdisplay: ["var(--font-subdisplay)", "system-ui", "sans-serif"],
       },
       animation: {
         "gradient-shift": "gradient-shift 8s ease infinite",

@@ -2,13 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+/* Optional: add Akceler B font files in `public/fonts/` to match brand book.
+   If missing, it safely falls back to Space Grotesk/system fonts. */
+@font-face {
+  font-family: 'Akceler B';
+  src: url('/fonts/AkcelerB-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Akceler B Alternative';
+  src: url('/fonts/AkcelerB-Alternative.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --background: #ffffff;
-  --foreground: #0a0a0a;
-  --font-inter: 'Inter', system-ui, sans-serif;
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --foreground: #15182F; /* Gamma Dark */
+  --font-body: 'Roboto', system-ui, sans-serif; /* Body = Roboto */
+  /* Back-compat var used by Tailwind mapping in some places */
+  --font-inter: var(--font-body);
+  --font-display: 'Akceler B', 'Space Grotesk', system-ui, sans-serif; /* Headers */
+  --font-subdisplay: 'Akceler B Alternative', 'Space Grotesk', system-ui, sans-serif; /* Subheaders */
 }
 
 * {
@@ -20,14 +40,26 @@
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-inter);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+@layer base {
+  /* Global request: make button text lowercase everywhere (override any Tailwind `uppercase`) */
+  button,
+  input[type='button'],
+  input[type='submit'],
+  input[type='reset'],
+  a[role='button'],
+  .btn {
+    text-transform: lowercase !important;
+  }
+}
+
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-blue-600 via-brand-green-600 to-brand-blue-600;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-blue-500 via-brand-green-500 to-brand-blue-500;
     background-size: 200% 200%;
     animation: gradient-shift 8s ease infinite;
   }
@@ -56,9 +88,9 @@ body {
   /* Animated aurora wash (opt-in per-section via className) */
   .aurora-bg {
     background-image:
-      radial-gradient(1200px circle at 20% 25%, rgba(37, 99, 235, 0.16), transparent 60%),
-      radial-gradient(900px circle at 80% 70%, rgba(22, 163, 74, 0.14), transparent 60%),
-      radial-gradient(800px circle at 60% 20%, rgba(37, 99, 235, 0.10), transparent 55%),
+      radial-gradient(1200px circle at 20% 25%, rgba(72, 91, 255, 0.16), transparent 60%),
+      radial-gradient(900px circle at 80% 70%, rgba(21, 245, 186, 0.12), transparent 60%),
+      radial-gradient(800px circle at 60% 20%, rgba(72, 91, 255, 0.10), transparent 55%),
       linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.75));
     background-size: 140% 140%;
     background-position: 0% 40%;
@@ -75,7 +107,7 @@ body {
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.65), rgba(22, 163, 74, 0.65));
+    background: linear-gradient(135deg, rgba(72, 91, 255, 0.65), rgba(21, 245, 186, 0.65));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -89,17 +121,29 @@ body {
   }
   
   .glow-blue {
-    box-shadow: 0 0 40px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 0 40px rgba(72, 91, 255, 0.28);
   }
   
   .glow-green {
-    box-shadow: 0 0 40px rgba(34, 197, 94, 0.3);
+    box-shadow: 0 0 40px rgba(21, 245, 186, 0.22);
   }
   
   .heading-display {
     font-family: var(--font-display);
     font-weight: 700;
     letter-spacing: -0.02em;
+  }
+
+  .subheading-display {
+    font-family: var(--font-subdisplay);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .subheading-display {
+    font-family: var(--font-subdisplay);
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
   
   .text-display {
@@ -160,7 +204,7 @@ body {
 }
 
 .swiper-pagination-bullet-active-custom {
-  background: linear-gradient(135deg, #2563eb, #16a34a);
+  background: linear-gradient(135deg, #485BFF, #15F5BA);
   width: 32px;
   border-radius: 6px;
   transform: scale(1.2);

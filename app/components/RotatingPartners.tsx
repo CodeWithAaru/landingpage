@@ -32,6 +32,9 @@ const partners = [
   { name: 'Zocket', logo: '/partners/zocket.svg' },
 ];
 
+// Avoid self-referential `typeof partners` in prop types (keeps TS happy if we re-enable strict checks)
+const PARTNERS = partners;
+
 // 3D Partner Logo in Circle
 function PartnerLogo3D({ 
   position, 
@@ -97,7 +100,7 @@ function PartnerLogo3D({
             map={texture || undefined}
             metalness={0.9}
             roughness={0.1}
-            emissive={hovered ? new THREE.Color(0x2563eb) : new THREE.Color(0x16a34a)}
+            emissive={hovered ? new THREE.Color(0x485bff) : new THREE.Color(0x15f5ba)}
             emissiveIntensity={hovered ? 0.8 : 0.2}
             transparent
             opacity={texture ? 1 : 0.7}
@@ -109,8 +112,8 @@ function PartnerLogo3D({
           <mesh position={[0, 0, 0.2]}>
             <sphereGeometry args={[1.5, 16, 16]} />
             <meshStandardMaterial
-              color="#2563eb"
-              emissive="#2563eb"
+              color="#485BFF"
+              emissive="#485BFF"
               emissiveIntensity={0.5}
               transparent
               opacity={0.3}
@@ -123,7 +126,7 @@ function PartnerLogo3D({
 }
 
 // Rotating Circle Container
-function RotatingCircle({ partners }: { partners: typeof partners }) {
+function RotatingCircle({ partners }: { partners: typeof PARTNERS }) {
   const groupRef = useRef<THREE.Group>(null);
   const rotationSpeed = 0.005; // Slower rotation
 
@@ -143,8 +146,8 @@ function RotatingCircle({ partners }: { partners: typeof partners }) {
       <mesh position={[0, 0, 0]}>
         <sphereGeometry args={[1.5, 32, 32]} />
         <meshStandardMaterial
-          color="#2563eb"
-          emissive="#2563eb"
+          color="#485BFF"
+          emissive="#485BFF"
           emissiveIntensity={0.6}
           metalness={0.9}
           roughness={0.1}
@@ -155,8 +158,8 @@ function RotatingCircle({ partners }: { partners: typeof partners }) {
       <mesh position={[0, 0, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[2, 0.1, 16, 100]} />
         <meshStandardMaterial
-          color="#16a34a"
-          emissive="#16a34a"
+          color="#15F5BA"
+          emissive="#15F5BA"
           emissiveIntensity={0.8}
           transparent
           opacity={0.6}
@@ -203,7 +206,7 @@ function RotatingCircle({ partners }: { partners: typeof partners }) {
                 itemSize={3}
               />
             </bufferGeometry>
-            <lineBasicMaterial color="#2563eb" opacity={0.3} transparent />
+            <lineBasicMaterial color="#485BFF" opacity={0.28} transparent />
           </line>
         );
       })}
@@ -212,8 +215,8 @@ function RotatingCircle({ partners }: { partners: typeof partners }) {
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <ringGeometry args={[radius - 0.5, radius + 0.5, 64]} />
         <meshStandardMaterial
-          color="#16a34a"
-          emissive="#16a34a"
+          color="#15F5BA"
+          emissive="#15F5BA"
           emissiveIntensity={0.2}
           transparent
           opacity={0.3}
@@ -237,12 +240,12 @@ function Partners3DScene() {
       
       {/* Lighting */}
       <ambientLight intensity={0.5} />
-      <pointLight position={[10, 10, 10]} intensity={1} color="#2563eb" />
-      <pointLight position={[-10, -10, -10]} intensity={0.8} color="#16a34a" />
+      <pointLight position={[10, 10, 10]} intensity={1} color="#485BFF" />
+      <pointLight position={[-10, -10, -10]} intensity={0.8} color="#15F5BA" />
       <directionalLight position={[0, 10, 0]} intensity={0.5} />
       
       {/* Rotating partners */}
-      <RotatingCircle partners={partners} />
+      <RotatingCircle partners={PARTNERS} />
       
       {/* Enhanced particle field with animation */}
       {Array.from({ length: 100 }).map((_, i) => {
@@ -259,8 +262,8 @@ function Partners3DScene() {
           >
             <sphereGeometry args={[0.15, 8, 8]} />
             <meshStandardMaterial
-              color={i % 2 === 0 ? '#2563eb' : '#16a34a'}
-              emissive={i % 2 === 0 ? '#2563eb' : '#16a34a'}
+              color={i % 2 === 0 ? '#485BFF' : '#15F5BA'}
+              emissive={i % 2 === 0 ? '#485BFF' : '#15F5BA'}
               emissiveIntensity={0.6}
               transparent
               opacity={0.7}
@@ -279,8 +282,8 @@ function Partners3DScene() {
           <mesh key={`beam-${i}`} position={[x, 0, z]}>
             <cylinderGeometry args={[0.05, 0.05, 12, 8]} />
             <meshStandardMaterial
-              color="#2563eb"
-              emissive="#2563eb"
+              color="#485BFF"
+              emissive="#485BFF"
               emissiveIntensity={0.3}
               transparent
               opacity={0.2}
