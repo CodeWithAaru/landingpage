@@ -1,0 +1,202 @@
+/* FullPage.js Styles */
+#fp-nav {
+  position: fixed;
+  z-index: 100;
+  margin-top: -32px;
+  top: 50%;
+  opacity: 1;
+  transform: translate3d(0, -50%, 0);
+}
+
+#fp-nav.right {
+  right: 17px;
+}
+
+#fp-nav.left {
+  left: 17px;
+}
+
+#fp-nav ul {
+  margin: 0;
+  padding: 0;
+}
+
+#fp-nav li {
+  display: block;
+  width: 14px;
+  height: 13px;
+  margin: 7px;
+  position: relative;
+}
+
+#fp-nav li a {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+#fp-nav li a.active span,
+#fp-nav li:hover a.active span {
+  height: 12px;
+  width: 12px;
+  border-radius: 100%;
+  background: rgba(37, 99, 235, 0.8);
+}
+
+#fp-nav li a span {
+  border-radius: 50%;
+  position: absolute;
+  z-index: 1;
+  height: 8px;
+  width: 8px;
+  border: 2px solid rgba(37, 99, 235, 0.6);
+  background: rgba(255, 255, 255, 0.3);
+  left: 50%;
+  top: 50%;
+  margin: -4px 0 0 -4px;
+  transition: all 0.3s ease-in-out;
+}
+
+#fp-nav li:hover a span {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: rgba(37, 99, 235, 0.4);
+}
+
+.fp-viewing-0 #fp-nav,
+.fp-viewing-1 #fp-nav {
+  opacity: 1;
+}
+
+.fp-section {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+}
+
+.fp-slide {
+  float: left;
+}
+
+.fp-slide,
+.fp-slidesContainer {
+  height: 100%;
+  display: block;
+}
+
+.fp-slides {
+  z-index: 1;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s ease-out;
+}
+
+.fp-controlArrow {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  cursor: pointer;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  margin-top: -38px;
+  transform: translate3d(0, 0, 0);
+}
+
+.fp-controlArrow.fp-prev {
+  left: 15px;
+  width: 0;
+  border-width: 38.5px 34px 38.5px 0;
+  border-color: transparent rgba(37, 99, 235, 0.6) transparent transparent;
+}
+
+.fp-controlArrow.fp-next {
+  right: 15px;
+  border-width: 38.5px 0 38.5px 34px;
+  border-color: transparent transparent transparent rgba(22, 163, 74, 0.6);
+}
+
+.fp-controlArrow.fp-prev:hover {
+  border-color: transparent rgba(37, 99, 235, 1) transparent transparent;
+}
+
+.fp-controlArrow.fp-next:hover {
+  border-color: transparent transparent transparent rgba(22, 163, 74, 1);
+}
+
+.fp-scrollable {
+  overflow: hidden;
+  height: 100%;
+}
+
+.fp-easing {
+  transition: all 0.7s cubic-bezier(0.55, 0.085, 0, 0.99);
+}
+
+.fp-notransition {
+  transition: none !important;
+}
+
+.fp-auto-height.fp-section,
+.fp-auto-height .fp-slide,
+.fp-auto-height .fp-tableCell {
+  height: auto !important;
+}
+
+.fp-responsive .fp-auto-height-responsive.fp-section,
+.fp-responsive .fp-auto-height-responsive .fp-slide,
+.fp-responsive .fp-auto-height-responsive .fp-tableCell {
+  height: auto !important;
+}
+
+.fp-table {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  position: relative;
+}
+
+.fp-tableCell {
+  display: table-cell;
+  vertical-align: middle;
+  width: 100%;
+  height: 100%;
+}
+
+.fp-overflow {
+  overflow: hidden;
+}
+
+.fp-normal-scroll {
+  overflow-y: scroll;
+  height: 100%;
+}
+
+.fp-enabled {
+  -ms-touch-action: none;
+  touch-action: none;
+}
+
+.fp-enabled body {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+.fp-enabled #fp-nav {
+  opacity: 1;
+}
+
+
+
